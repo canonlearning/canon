@@ -1,6 +1,6 @@
 # Canon Learning
 
-The engine behind canonlearning.ai: open courses with interactive visuals, an
+The engine behind canonlearning.io: open courses with interactive visuals, an
 in-class kit, and a problem bank, graded on paper. Built so far: static
 pages for lessons with typeset math and interactive visuals, practice
 problems with worked solutions, lecture slide decks, and a syllabus. Each

@@ -2,7 +2,7 @@
 
 *An open, visual, paper-first course a teacher can adopt whole.*
 
-Site: [canonlearning.ai](https://canonlearning.ai). This repository is the
+Site: [canonlearning.io](https://canonlearning.io). This repository is the
 engine. The first course is
 [Probability 1](https://github.com/canonlearning/probability-1). So far the
 engine turns a course folder into a static site: Markdown lessons with

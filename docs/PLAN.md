@@ -13,10 +13,10 @@ are in the [model](MODEL.md).
   rule, each with its visuals, practice problems (five and six), and one
   lecture deck in two parts.
 - **Publishing.** A course builds and publishes with a GitHub Action, and
-  is served at `canonlearning.ai/probability-1`.
-- **The landing site**, `canonlearning.ai`, with the about page: the
+  is served at `canonlearning.io/probability-1`.
+- **The landing site**, `canonlearning.io`, with the about page: the
   repository `canonlearning/canonlearning.github.io`, plain HTML.
-- **The guides**, `canonlearning.ai/docs`: the repository
+- **The guides**, `canonlearning.io/docs`: the repository
   `canonlearning/docs`, built with mdBook.
 
 ## Pilot scope (v1)
@@ -202,7 +202,7 @@ using a course.
 
 - The code is open and the tutor is optional. A lesson never depends on it.
 - Whoever runs a site pays for its questions. A small relay holds the model
-  key. The one on `canonlearning.ai` uses the author's key, and a fork runs
+  key. The one on `canonlearning.io` uses the author's key, and a fork runs
   its own.
 - The answer is in the lesson format: a few sentences and a `::visual` line
   with the student's numbers, so the picture is exact. A question that no
@@ -211,7 +211,7 @@ using a course.
   practice problem for the student.
 - It keeps no record tied to a person.
 - Spending is capped: a couple of hundred dollars a month on
-  `canonlearning.ai` to start, and a limit per visitor.
+  `canonlearning.io` to start, and a limit per visitor.
 
 ## Least sure of
 

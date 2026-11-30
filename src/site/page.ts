@@ -144,7 +144,7 @@ function solutionStep(step: { name: string; html: string }, index: number): stri
 
 // Every link inside the site is relative, so the site works at any
 // address: at the root of a domain, in a folder of one (such as
-// canonlearning.ai/probability-1), or in a teacher's fork on another host.
+// canonlearning.io/probability-1), or in a teacher's fork on another host.
 // A page reaches the rest of the site through the path from its own folder
 // to the root of the site.
 const HOME_TO_ROOT = "./"; // the home page is index.html at the root
