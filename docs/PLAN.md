@@ -147,8 +147,9 @@ how to write one.
 - **Site.** The content core parses a course into data and is the platform.
   The shell that turns the data into pages is thin and replaceable. Every
   link is relative, so a built site works at any address.
-- **Math.** Written in LaTeX syntax. Code blocks are not highlighted; that
-  is added, at build time, when a course shows code.
+- **Math.** Written in LaTeX syntax.
+- **Code.** A fenced code block is colored by its language when the site
+  is built, with `rehype-highlight`. No script for it runs in the browser.
 - **Print.** A lesson is a page, and the reader presses print. A visual
   prints as a picture of its last step.
 - **In-class kit.** A lesson page is not shown in class, so each lesson has
@@ -161,6 +162,10 @@ how to write one.
   versions, and a course has no lock file, so it always builds with the
   newest engine. If that breaks a course, the course is updated.
 - **School layer.** Deferred; see the [model](MODEL.md).
+
+**Photographs.** A slide can show a photograph from the course's `images/`
+folder, written as a Markdown image. The file is put inside the deck, so a
+deck is still one file. A lesson page does not show images yet.
 
 ## Experiments
 

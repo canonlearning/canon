@@ -148,6 +148,57 @@ tr + tr td {
   overflow-y: hidden;
 }
 
+/* A block of code: a pale panel that scrolls sideways when a line is
+   longer than the column. */
+pre {
+  margin: 1.2rem 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  background: #f6f8fa;
+  color: #1f2328;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+/* The colors of highlighted code: GitHub's light scheme, which is made for
+   small type on a pale panel. The palette of the visuals is not used here,
+   because its colors are too pale for text this size. The highlighter
+   (rehype-highlight) marks each word with a class at build time. */
+.hljs-comment {
+  color: #59636e;
+}
+
+.hljs-keyword,
+.hljs-meta {
+  color: #cf222e;
+}
+
+.hljs-string {
+  color: #0a3069;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-built_in,
+.hljs-type {
+  color: #0550ae;
+}
+
+.hljs-title {
+  color: #6639ba;
+}
+
 /* Visuals. The look follows the lesson figures on gtcloudrobotics.com;
    see docs/VISUALS.md. A visual draws inside <visual-name>, which holds a
    canvas, a readout, a row of controls, and a caption. */
@@ -229,6 +280,11 @@ figure.visual > :empty {
 
 .fig-flat .new {
   animation: fig-appear 0.45s ease-out;
+}
+
+/* A flat drawing with no numbers under it leaves no gap for them. */
+.fig-flat + .fig-readout:empty {
+  display: none;
 }
 
 @keyframes fig-appear {

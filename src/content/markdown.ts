@@ -6,6 +6,7 @@
 //     -> HTML                (nodesToHtml)
 
 import type { Root, RootContent } from "mdast";
+import rehypeHighlight from "rehype-highlight";
 import rehypeKatex from "rehype-katex";
 import rehypeStringify from "rehype-stringify";
 import remarkDirective from "remark-directive";
@@ -48,6 +49,7 @@ const MATH_COLORS = {
 export async function nodesToHtml(nodes: RootContent[]): Promise<string> {
   const toHtml = unified()
     .use(remarkRehype)
+    .use(rehypeHighlight) // colors a code block by its language
     .use(rehypeKatex, { macros: { ...MATH_COLORS } })
     .use(rehypeStringify);
   const htmlTree = await toHtml.run({ type: "root", children: nodes });

@@ -20,6 +20,11 @@
 // starts a new slide. A "## Heading" that opens a slide is its headline,
 // and is set in a bar along the top. A callout labeled "Notes" is the
 // teacher's notes for its slide.
+//
+// A slide can show a photograph from the course's images/ folder, written
+// as a Markdown image: ![What it shows](images/helicopter.jpg). The file
+// is put inside the deck, so the deck stays one file. Only .jpg and .png
+// files in images/ are supported.
 
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -52,7 +57,21 @@ export async function readLecture(courseDir: string, id: string): Promise<Lectur
     throw new Error(`${file}: not found. course.yaml lists a lecture "${id}".`);
   }
   const lecture = await lectureMarkdownToSlides(readFileSync(file, "utf8"), file);
-  return { id, ...lecture };
+  const slides = lecture.slides.map((slide) => ({ ...slide, html: withImagesInside(slide.html, courseDir, file) }));
+  return { id, ...lecture, slides };
+}
+
+// Replaces the address of each image from the course's images/ folder
+// with the image itself, as a data URL.
+function withImagesInside(html: string, courseDir: string, file: string): string {
+  return html.replace(/<img src="(images\/[^"]+)"/g, (_whole, address: string) => {
+    const imageFile = path.join(courseDir, address);
+    if (!existsSync(imageFile)) {
+      throw new Error(`${file}: the image "${address}" is not in the course folder.`);
+    }
+    const kind = address.endsWith(".png") ? "image/png" : "image/jpeg";
+    return `<img src="data:${kind};base64,${readFileSync(imageFile).toString("base64")}"`;
+  });
 }
 
 // `file` is used only to name the file in error messages.

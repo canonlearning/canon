@@ -149,7 +149,7 @@ body.deck main {
 }
 
 /* A slide with no headline and only a sentence or two is a takeaway. */
-.slide-head:empty + .slide-body:not(:has(> h1, > figure, > ul, > ol, > blockquote)) > p {
+.slide-head:empty + .slide-body:not(:has(> h1, > figure, > ul, > ol, > blockquote, > p > img)) > p {
   max-width: 46rem;
   margin-left: auto;
   margin-right: auto;
@@ -158,6 +158,33 @@ body.deck main {
   line-height: 1.3;
   text-align: center;
   text-wrap: balance;
+}
+
+/* A photograph fills the slide under the headline. The line under it is
+   its credit, in small type. */
+.slide-body:has(> p > img) {
+  padding: 0.8rem 2rem 1.2rem;
+}
+
+.slide-body > p:has(> img) {
+  margin: 0;
+  text-align: center;
+}
+
+/* The photograph is as tall as the space allows, so a small one is
+   enlarged. */
+.slide-body > p > img {
+  height: calc(100vh - 10rem);
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.slide-body > p:has(> img) + p {
+  margin: 0.5rem 0 0;
+  color: #7b8394;
+  font-size: 1rem;
+  text-align: center;
 }
 
 /* A callout has its label above it and no rule. One that holds a formula

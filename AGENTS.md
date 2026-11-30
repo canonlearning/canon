@@ -257,6 +257,7 @@ new slide. What is on a slide decides how it is laid out:
 | `# Heading` | The title slide, or a slide that ends a part ("Part 1 is done") |
 | `## Heading` first | The headline, one slim line along the top |
 | A `::visual` line | A drawing that fills the slide and is stepped with the arrow keys |
+| An image (`![...](images/...)`) | A photograph that fills the slide, with its credit in small type under it |
 | A bulleted list | Points that appear one per key press |
 | A numbered list | The choices A, B, C, D of a question for a vote |
 | A callout with a formula | A definition or rule, centered |
