@@ -2,6 +2,8 @@
 //
 //   dist/index.html                 the course home page
 //   dist/lessons/<id>/index.html    one page per lesson
+//   dist/syllabus/index.html        the syllabus, when the course has one
+//   dist/syllabus.pdf               the same page printed (not in dev mode)
 //   dist/lectures/<id>.html         one file per lecture deck
 //   dist/assets/                    the stylesheet, the math fonts, and the
 //                                   script that draws the visuals
@@ -13,8 +15,10 @@ import { readCourse } from "../content/course.ts";
 import { readLecture } from "../content/lecture.ts";
 import { readLesson, type Lesson } from "../content/lesson.ts";
 import { readProblem, type Problem } from "../content/problem.ts";
+import { readSyllabus } from "../content/syllabus.ts";
 import { deckPage } from "./deck.ts";
-import { homePage, lessonPage, type PageOptions } from "./page.ts";
+import { homePage, lessonPage, syllabusPage, type PageOptions } from "./page.ts";
+import { printToPdf } from "./pdf.ts";
 import { bundleVisuals, listVisuals } from "./visuals.ts";
 
 export type BuildOptions = {
@@ -39,9 +43,13 @@ export async function buildSite(
   for (const lecture of lectures) {
     checkVisualsExist(path.join(courseDir, "lectures", `${lecture.id}.md`), lecture.visualNames, visualNames);
   }
+  const syllabus = await readSyllabus(courseDir);
   const options: PageOptions = {
     liveReload: buildOptions.liveReload,
     hasVisuals: visualNames.length > 0,
+    hasSyllabus: syllabus !== undefined,
+    // Printing starts a browser, which is too slow to do on every save.
+    hasSyllabusPdf: syllabus !== undefined && !buildOptions.liveReload,
   };
 
   const outDir = path.join(courseDir, "dist");
@@ -62,6 +70,12 @@ export async function buildSite(
     // The dev server builds with liveReload, and leaves the script readable.
     const minify = !buildOptions.liveReload;
     await bundleVisuals(courseDir, visualNames, visualsFile, { minify });
+  }
+
+  if (syllabus) {
+    const syllabusFile = path.join(outDir, "syllabus", "index.html");
+    writePage(syllabusFile, syllabusPage(course, syllabus, options));
+    if (options.hasSyllabusPdf) await printToPdf(syllabusFile, path.join(outDir, "syllabus.pdf"));
   }
 
   // A deck holds its own copy of the visuals script, so it comes last.

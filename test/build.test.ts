@@ -85,3 +85,19 @@ test("the manifest lists the problems for each lesson", () => {
 test("a folder without course.yaml is an error", () => {
   expect(() => readCourse(tmpdir())).toThrow("course.yaml: not found");
 });
+
+// The dev build is used so that the test does not start a browser to print
+// the PDF.
+test("a course with a syllabus.md gets a syllabus page and a link to it", async () => {
+  const outDir = await buildSite(copyOfExampleCourse(), { liveReload: true });
+
+  const home = readFileSync(path.join(outDir, "index.html"), "utf8");
+  expect(home).toContain('<a href="./syllabus/">');
+  expect(home).not.toContain("syllabus.pdf");
+
+  const syllabus = readFileSync(path.join(outDir, "syllabus/index.html"), "utf8");
+  expect(syllabus).toContain('<p class="syllabus-label">Syllabus</p>');
+  expect(syllabus).toContain("<th>Instructor</th>");
+  expect(syllabus).toContain("<hr>");
+  expect(syllabus).toContain("<h2>Course record</h2>");
+});

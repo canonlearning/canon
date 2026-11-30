@@ -560,6 +560,187 @@ h4 {
   }
 }
 
+/* The syllabus. It is read on the screen and handed in on paper, so it
+   is set like a lesson and printed on letter paper. Each section's
+   heading is a label in a narrow column on the left, and its text is in
+   the column beside it. The only rules are those of its tables. */
+.syllabus {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  column-gap: 1.2rem;
+  font-size: 0.95rem;
+}
+
+.syllabus > * {
+  grid-column: 2;
+}
+
+.syllabus > .syllabus-label,
+.syllabus > h1,
+.syllabus > .description,
+.syllabus > .lesson-links,
+.syllabus > table,
+.syllabus > hr {
+  grid-column: 1 / -1;
+}
+
+.syllabus-label {
+  margin: 0 0 0.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.syllabus h1 {
+  margin-bottom: 0.8rem;
+}
+
+.syllabus .description {
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.syllabus .lesson-links,
+.home-links {
+  margin: 0 0 1.6rem;
+}
+
+/* A heading is the size of the text, so it lines up with the first line
+   of its section. */
+.syllabus h2 {
+  grid-column: 1;
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.syllabus > p,
+.syllabus > ul,
+.syllabus > ol {
+  margin-bottom: 0.5rem;
+}
+
+/* The gap between two sections. */
+.syllabus > h2:not(:first-of-type),
+.syllabus > h2:not(:first-of-type) + * {
+  margin-top: 0.9rem;
+}
+
+.syllabus ul,
+.syllabus ol {
+  padding-left: 1.2rem;
+}
+
+.syllabus table {
+  margin: 0.5rem 0 0.6rem;
+  font-size: 0.85rem;
+}
+
+/* The details of the class, right after the title. */
+.syllabus > table:first-of-type {
+  margin: 0.8rem 0 2rem;
+}
+
+.syllabus th,
+.syllabus td {
+  padding: 0.22rem 0.7rem 0.22rem 0;
+}
+
+.syllabus th {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+.syllabus tbody tr:first-child td {
+  padding-top: 0.45rem;
+}
+
+.syllabus tbody tr:last-child td {
+  padding-bottom: 0.45rem;
+}
+
+.syllabus tr + tr td {
+  border-top: none;
+}
+
+/* A line of --- is a new page on paper, and only a gap on the screen. */
+.syllabus hr {
+  margin: 1rem 0 0;
+  border: none;
+  break-after: page;
+}
+
+@media (max-width: 34rem) {
+  .syllabus {
+    display: block;
+  }
+
+  .syllabus h2 {
+    margin-top: 1.4rem;
+  }
+}
+
+@page syllabus {
+  size: letter;
+  margin: 0.8in 0.85in;
+}
+
+@media print {
+  .syllabus {
+    page: syllabus;
+    grid-template-columns: 1.25in 1fr;
+    column-gap: 0.15in;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .syllabus h1 {
+    font-size: 25pt;
+  }
+
+  .syllabus .description {
+    font-size: 11pt;
+  }
+
+  .syllabus > table:first-of-type {
+    margin: 0.12in 0 0.3in;
+  }
+
+  .syllabus > p,
+  .syllabus > ul,
+  .syllabus > ol {
+    margin-bottom: 0.06in;
+  }
+
+  .syllabus > h2:not(:first-of-type),
+  .syllabus > h2:not(:first-of-type) + * {
+    margin-top: 0.13in;
+  }
+
+  .syllabus li {
+    margin-bottom: 0.01in;
+  }
+
+  .syllabus table {
+    margin: 0.07in 0 0.08in;
+    font-size: 8.4pt;
+    break-inside: avoid;
+  }
+
+  .syllabus th,
+  .syllabus td {
+    padding-right: 0.09in;
+  }
+
+  .syllabus hr {
+    margin: 0;
+  }
+
+  .syllabus a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
 /* Printing a lesson: black on white, with no site header. */
 @media print {
   @page {

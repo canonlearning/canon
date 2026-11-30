@@ -7,7 +7,8 @@ are in the [model](MODEL.md).
 ## What is built
 
 - **The engine**, in this repository: it reads a course folder and writes
-  lesson pages, practice problems with worked solutions, and lecture decks.
+  lesson pages, practice problems with worked solutions, lecture decks,
+  and a syllabus as a page and a PDF.
 - **Two lessons of Probability 1**, conditional probability and Bayes'
   rule, each with its visuals, practice problems (five and six), and one
   lecture deck in two parts.
@@ -92,6 +93,7 @@ two events are independent.
 | Site | Own shell: a build script, a Markdown parser, esbuild for the visuals |
 | Math | KaTeX at build time |
 | Print | HTML and print CSS, from the reader's browser |
+| Syllabus PDF | The syllabus page printed at build time by the installed Google Chrome, through `playwright-core` |
 | In-class kit | Markdown slide decks, each built to one HTML file |
 | Language and repos | TypeScript; one repository for the engine, one per course |
 
@@ -152,6 +154,14 @@ how to write one.
   is built, with `rehype-highlight`. No script for it runs in the browser.
 - **Print.** A lesson is a page, and the reader presses print. A visual
   prints as a picture of its last step.
+- **Syllabus.** A course's `syllabus.md` builds to a page and to
+  `syllabus.pdf`, and the home page links to both. A teacher hands the PDF
+  to a registrar, so it has to be a file, and the build makes it by
+  printing the page with the Google Chrome on the computer. The dev server
+  does not make the PDF, because starting a browser on every save is slow.
+  A syllabus is short: each section is a label and a few plain sentences,
+  and it holds what a school requires (outcomes, the grading scale,
+  policies) without saying anything twice.
 - **In-class kit.** A lesson page is not shown in class, so each lesson has
   a deck. A deck is Markdown so that a teacher can change it with an LLM,
   and it builds to one file that opens with no network. `AGENTS.md` has how

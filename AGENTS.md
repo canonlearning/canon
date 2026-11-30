@@ -3,8 +3,8 @@
 The engine behind canonlearning.ai: open courses with interactive visuals, an
 in-class kit, and a problem bank, graded on paper. Built so far: static
 pages for lessons with typeset math and interactive visuals, practice
-problems with worked solutions, and lecture slide decks. Each deck is one
-HTML file.
+problems with worked solutions, lecture slide decks, and a syllabus. Each
+deck is one HTML file, and the syllabus is a page and a PDF.
 
 - The first course is the sibling repository `../probability-1`
   (`canonlearning/probability-1`). Course content goes there: lessons,
@@ -51,7 +51,7 @@ the tests.
 | `docs/PLAN.md` | What is built, pilot scope, open questions, tech picks |
 | `docs/VISUALS.md` | How visuals look and behave, and the gtcloudrobotics.com figures they are styled after |
 | `docs/NEW-LESSON.md` | The order of work for a new lesson: research, reading, figures, problems, deck, review |
-| `docs/ROBOTICS-COURSE.md` | The plan for the second course, Intro to Robotics Software: the schedule, each session, grading, picks |
+| `docs/ROBOTICS-COURSE.md` | The plan for the second course, Robotics Software Engineering: the schedule, each session, grading, picks |
 
 Read `docs/PLAN.md` before writing code. Follow `docs/NEW-LESSON.md` when
 asked for a new lesson: it gives the passes, and the two points at which to
@@ -307,6 +307,24 @@ new slide. What is on a slide decides how it is laid out:
   no buttons that do nothing while the teacher is stepping.
 - Before a deck is called done, walk it at 1280 by 720: every slide and
   every key press, forward and back (see "Designing something new").
+
+## Syllabus
+
+A course's `syllabus.md` builds to `syllabus/` and, with `npm run build`,
+to `syllabus.pdf`. It starts with `# Syllabus`, and the page prints the
+course's title and description above it.
+
+- The table right after the title holds the details of the class
+  (instructor, term, room): one column for each, and one row.
+- A line of `---` starts a new page on paper.
+- A `## Heading` is a label in a narrow column on the left, and the
+  section's text is beside it. Keep a heading to one or two words.
+- A table runs the full width, with a rule above and below and none
+  between rows. A table is not split over two pages, so put a `---`
+  before a long one.
+- Each section says what is true in a few short sentences and stops. It
+  does not give reasons, and nothing is said twice.
+- Look at the PDF, every page, before calling a change done.
 
 ## Commits
 
