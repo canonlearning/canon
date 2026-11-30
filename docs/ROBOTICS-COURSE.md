@@ -26,8 +26,8 @@ it does not.
   sessions of 1 hour 15 minutes, so there are 30 sessions.
 - It covers a lot of ground. A subject gets the sessions it needs to be
   usable and no more.
-- The course's definition of a robot: a set of connected services, each
-  doing one job. The first session gives it, and every later lesson adds a
+- The course's definition of a robot: a collection of services with
+  different jobs. The first session gives it, and every later lesson adds a
   service or a way to look at one.
 - The student's robot moves in week 2.
 - A lesson starts from a problem and builds up to the tool: the plain way
@@ -77,38 +77,30 @@ not been chosen.
 
 #### 1a. What is a robot
 
-- **In class:** sees the finished robot do its task from start to finish,
-  then sees it as a set of services, each with one job. Hears in a line or
-  two what every later lesson adds.
-- **Tools:** none. The instructor runs it, and nothing is installed.
+- **In class:** sees a real robot, the Mars helicopter Ingenuity, as a
+  collection of services with different jobs, and sees what happened on
+  the flight where one interface carried wrong data.
+- **Tools:** none. Nothing is installed.
 
 "What is a robot", answered from this course's point of view: a robot is a
-set of connected services, each doing one job (one reads the lidar, one
-estimates where the robot is, one plans, one drives the wheels). The
-software tools of the course are how those services are written, connected,
-run, watched, and tested.
+collection of services, each with different jobs (one reads a sensor, one
+estimates where the robot is, one plans, one drives the motors). Building
+its software means three kinds of decisions: what the services are, what
+passes between them, and how each one is implemented.
 
-The session is framed as a system design presentation, with the robot as
-the system being designed:
+The session is a lesson in its own right. It is not a tour of the
+semester: the course overview and the first day's logistics are the
+instructor's own and are not part of the course's files.
 
-1. **The requirement.** One sentence: the robot drives itself across a room
-   to a goal without hitting anything.
-2. **What the system needs to do.** The requirement is broken into jobs:
-   sense, know where it is, decide where to go, move, and decide what to do
-   next.
-3. **The services.** Each job becomes a box, and the diagram is drawn one
-   box at a time.
-4. **The interfaces.** The arrows between the boxes: what data moves, how
-   often, and who waits on whom.
-5. **What goes wrong.** A service is slow, a message is lost, two services
-   disagree about where the robot is, the simulator is not the world.
-6. **How it is built, run, and checked.** The container, the simulator, the
-   recordings, and the tests.
-
-Each step of the design is a part of the course, so the finished diagram is
-the syllabus. The session then goes through the whole course at a high
-level: one or two lines on each lesson, saying what it adds to the robot
-and why a student would want it. It is the hook for the semester.
+- **The reading** compares two open source stacks (PX4 and Autoware) job
+  by job, shows a good interface against a leaky one in code, and then
+  shows the course's robot: a recorded run and the diagram of its services.
+- **The practice problems** are four: draw the interfaces of a robot arm,
+  say what a speed message leaves out, predict what the robot does when
+  its controller stops, and find the service at fault from a symptom.
+- **The deck** is one class of 75 minutes on other cases. Ingenuity
+  carries most of it, with Mars Climate Orbiter for a second interface
+  fault and the race car Stanley for a robot divided another way.
 
 #### 1b. The basics
 
@@ -146,7 +138,7 @@ shows each one and leaves the practice to a handout.
   raw socket, MQTT, Zenoh, ROS 2) and compares what each gives and costs.
 - **Tools:** sockets, serialization, MQTT, Zenoh, DDS, ROS 2.
 
-The question of the session: the robot is a set of services, so how does
+The question of the session: the robot is a collection of services, so how does
 data get from one to another? ROS 2 is the last third of the answer, not
 the start.
 
@@ -837,10 +829,17 @@ What changes for this course:
   not be guessable. The votes stay.
 - A deck's notes are in its public source file, so nothing about a quiz
   goes in the notes either.
-- A practice problem here is a case to decide (a robot, two options, the
-  reason), not a number to compute. Its format is not yet designed.
-- The engine has no styling for code blocks yet, and no figure that plays
-  a recording.
+- A practice problem here is a case to reason about, not a number to
+  compute, and it is done on paper with no code to run. Session 1a has the
+  four kinds: draw the arrows between a robot's services, say what an
+  interface leaves out, predict what the robot does when one service
+  stops, and find the service at fault from what went wrong.
+- A solution with no single right answer gives one good answer, the check
+  that any good answer passes, and the mistake made most often.
+- A problem that predicts a run is settled by a recording of that run on
+  the course's robot, with the fault put in, shown in the solution.
+- Notebooks are not used. A reader who wants to try a fault runs it in the
+  course's container.
 
 ## Appendix: notes for building
 
