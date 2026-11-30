@@ -635,9 +635,15 @@ h4 {
   font-size: 0.85rem;
 }
 
-/* The details of the class, right after the title. */
+/* The details of the class, right after the title. A cell breaks only
+   where the build put a line break. */
 .syllabus > table:first-of-type {
   margin: 0.8rem 0 2rem;
+  font-size: 0.78rem;
+}
+
+.syllabus > table:first-of-type td {
+  white-space: nowrap;
 }
 
 .syllabus th,
@@ -672,6 +678,12 @@ h4 {
 @media (max-width: 34rem) {
   .syllabus {
     display: block;
+  }
+
+  /* On a phone a table scrolls sideways inside the page. */
+  .syllabus table {
+    display: block;
+    overflow-x: auto;
   }
 
   .syllabus h2 {

@@ -1,7 +1,7 @@
-# Intro to Robotics Software (tentative plan)
+# Robotics Software Engineering (tentative plan)
 
-A plan for the second course. Nothing here is built, and every part of it
-can change. The name is a working name.
+A plan for the second course. Every part of it can change except the
+name.
 
 ## What the course is
 
@@ -689,6 +689,9 @@ A short quiz on paper in every class is the grade. There are no graded
 coding projects, because a project can be done by an AI system and then
 shows nothing about the student.
 
+- Attendance is 33% of the grade and the quiz scores are 67%. Handing in
+  the quiz is the attendance for that class, whatever the score.
+
 - A quiz is on the concept, not on the course's example code. Its main
   question describes a robot in two sentences and asks the student to
   choose between two options and give the reason.
@@ -698,7 +701,8 @@ shows nothing about the student.
   task callouts and no quiz previews. A task for the room is said aloud.
 - The published practice problems teach the kind of question. A quiz is
   never one of them with the numbers changed.
-- The lowest few quizzes are dropped, which covers absences.
+- 4 absences and the lowest 4 quiz scores are dropped, which covers
+  ordinary absences.
 
 ## Code
 

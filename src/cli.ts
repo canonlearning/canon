@@ -14,7 +14,7 @@ const courseDir = path.resolve(courseFolder);
 
 try {
   if (command === "build") {
-    const outDir = await buildSite(courseDir);
+    const outDir = await buildSite(courseDir, { liveReload: false, syllabusPdf: true });
     console.log(`Built ${outDir}`);
   } else if (command === "dev") {
     await startDevServer(courseDir);

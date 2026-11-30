@@ -310,12 +310,12 @@ new slide. What is on a slide decides how it is laid out:
 
 ## Syllabus
 
-A course's `syllabus.md` builds to `syllabus/` and, with `npm run build`,
-to `syllabus.pdf`. It starts with `# Syllabus`, and the page prints the
+A course's `syllabus.md` builds to `syllabus/` and to `syllabus.pdf`. It starts with `# Syllabus`, and the page prints the
 course's title and description above it.
 
 - The table right after the title holds the details of the class
-  (instructor, term, room): one column for each, and one row.
+  (instructor, term, room): one column for each, and one row. A comma in
+  a cell starts a new line.
 - A line of `---` starts a new page on paper.
 - A `## Heading` is a label in a narrow column on the left, and the
   section's text is beside it. Keep a heading to one or two words.

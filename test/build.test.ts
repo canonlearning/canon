@@ -86,10 +86,9 @@ test("a folder without course.yaml is an error", () => {
   expect(() => readCourse(tmpdir())).toThrow("course.yaml: not found");
 });
 
-// The dev build is used so that the test does not start a browser to print
-// the PDF.
+// The PDF is left out, so that the test does not start a browser.
 test("a course with a syllabus.md gets a syllabus page and a link to it", async () => {
-  const outDir = await buildSite(copyOfExampleCourse(), { liveReload: true });
+  const outDir = await buildSite(copyOfExampleCourse());
 
   const home = readFileSync(path.join(outDir, "index.html"), "utf8");
   expect(home).toContain('<a href="./syllabus/">');

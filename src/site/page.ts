@@ -83,12 +83,11 @@ export function syllabusPage(course: Course, syllabus: Syllabus, options: PageOp
   return layout(`Syllabus | ${course.title}`, course, body, SYLLABUS_TO_ROOT, { ...options, hasVisuals: false });
 }
 
-// The links to the syllabus under the description on the home page.
+// The link to the syllabus under the description on the home page. The
+// PDF is linked from the syllabus page.
 function syllabusLinks(toRoot: string, options: PageOptions): string {
   if (!options.hasSyllabus) return "";
-  const links = [`<a href="${toRoot}syllabus/">${PAGE_ICON}Syllabus</a>`];
-  if (options.hasSyllabusPdf) links.push(`<a href="${toRoot}syllabus.pdf">${PAGE_ICON}Syllabus as a PDF</a>`);
-  return `<p class="lesson-links home-links">${links.join("")}</p>`;
+  return `<p class="lesson-links home-links"><a href="${toRoot}syllabus/">${PAGE_ICON}Syllabus</a></p>`;
 }
 
 // Small icons for the links under a lesson's title: a screen for slides,

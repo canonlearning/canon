@@ -155,10 +155,12 @@ how to write one.
 - **Print.** A lesson is a page, and the reader presses print. A visual
   prints as a picture of its last step.
 - **Syllabus.** A course's `syllabus.md` builds to a page and to
-  `syllabus.pdf`, and the home page links to both. A teacher hands the PDF
-  to a registrar, so it has to be a file, and the build makes it by
-  printing the page with the Google Chrome on the computer. The dev server
-  does not make the PDF, because starting a browser on every save is slow.
+  `syllabus.pdf`. The home page links to the page, and the page to the
+  PDF. A teacher hands the PDF to a registrar, so it has to be a file, and
+  the build makes it by printing the page with the Google Chrome on the
+  computer. The dev server
+  prints it again only when the syllabus or the stylesheet has changed,
+  because starting a browser on every save is slow.
   A syllabus is short: each section is a label and a few plain sentences,
   and it holds what a school requires (outcomes, the grading scale,
   policies) without saying anything twice.

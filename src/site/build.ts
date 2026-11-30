@@ -3,7 +3,7 @@
 //   dist/index.html                 the course home page
 //   dist/lessons/<id>/index.html    one page per lesson
 //   dist/syllabus/index.html        the syllabus, when the course has one
-//   dist/syllabus.pdf               the same page printed (not in dev mode)
+//   dist/syllabus.pdf               the same page printed
 //   dist/lectures/<id>.html         one file per lecture deck
 //   dist/assets/                    the stylesheet, the math fonts, and the
 //                                   script that draws the visuals
@@ -21,14 +21,19 @@ import { homePage, lessonPage, syllabusPage, type PageOptions } from "./page.ts"
 import { printToPdf } from "./pdf.ts";
 import { bundleVisuals, listVisuals } from "./visuals.ts";
 
+const STYLESHEET = fileURLToPath(new URL("./style.css", import.meta.url));
+
 export type BuildOptions = {
   // In dev mode each page reloads itself when the site is rebuilt.
   liveReload: boolean;
+  // Whether to print the syllabus to a PDF, which starts a browser. The
+  // "canon" command always does, and the tests do not.
+  syllabusPdf: boolean;
 };
 
 export async function buildSite(
   courseDir: string,
-  buildOptions: BuildOptions = { liveReload: false },
+  buildOptions: BuildOptions = { liveReload: false, syllabusPdf: false },
 ): Promise<string> {
   const course = readCourse(courseDir);
   const lessons = await Promise.all(course.lessons.map((entry) => readLesson(courseDir, entry.id)));
@@ -48,8 +53,7 @@ export async function buildSite(
     liveReload: buildOptions.liveReload,
     hasVisuals: visualNames.length > 0,
     hasSyllabus: syllabus !== undefined,
-    // Printing starts a browser, which is too slow to do on every save.
-    hasSyllabusPdf: syllabus !== undefined && !buildOptions.liveReload,
+    hasSyllabusPdf: syllabus !== undefined && buildOptions.syllabusPdf,
   };
 
   const outDir = path.join(courseDir, "dist");
@@ -74,8 +78,9 @@ export async function buildSite(
 
   if (syllabus) {
     const syllabusFile = path.join(outDir, "syllabus", "index.html");
-    writePage(syllabusFile, syllabusPage(course, syllabus, options));
-    if (options.hasSyllabusPdf) await printToPdf(syllabusFile, path.join(outDir, "syllabus.pdf"));
+    const html = syllabusPage(course, syllabus, options);
+    writePage(syllabusFile, html);
+    if (options.hasSyllabusPdf) await writeSyllabusPdf(html, syllabusFile, path.join(outDir, "syllabus.pdf"));
   }
 
   // A deck holds its own copy of the visuals script, so it comes last.
@@ -87,6 +92,20 @@ export async function buildSite(
     writePage(path.join(outDir, "lectures", `${lecture.id}.html`), html);
   }
   return outDir;
+}
+
+// The dev server builds the site on every save. Printing starts a browser,
+// which is slow, so the last PDF is kept and is printed again only when
+// the syllabus page or the stylesheet has changed.
+let lastSyllabusPdf: { printedFrom: string; pdf: Buffer } | undefined;
+
+async function writeSyllabusPdf(html: string, htmlFile: string, pdfFile: string): Promise<void> {
+  const printedFrom = html + readFileSync(STYLESHEET, "utf8");
+  if (lastSyllabusPdf?.printedFrom !== printedFrom) {
+    await printToPdf(htmlFile, pdfFile);
+    lastSyllabusPdf = { printedFrom, pdf: readFileSync(pdfFile) };
+  }
+  writeFileSync(pdfFile, lastSyllabusPdf.pdf);
 }
 
 // `file` is the lesson or problem file that uses the visuals in `usedNames`.
@@ -115,8 +134,7 @@ function writePage(file: string, html: string): void {
 function copyAssets(assetsDir: string): void {
   mkdirSync(assetsDir, { recursive: true });
 
-  const stylesheet = fileURLToPath(new URL("./style.css", import.meta.url));
-  cpSync(stylesheet, path.join(assetsDir, "style.css"));
+  cpSync(STYLESHEET, path.join(assetsDir, "style.css"));
 
   // KaTeX typesets the math at build time. The browser still needs its
   // stylesheet and fonts. Only the .woff2 fonts are copied, because every

@@ -28,7 +28,7 @@ export async function startDevServer(courseDir: string): Promise<void> {
 
   async function rebuild(): Promise<void> {
     try {
-      await buildSite(courseDir, { liveReload: true });
+      await buildSite(courseDir, { liveReload: true, syllabusPdf: true });
       for (const page of openPages) page.write("data: reload\n\n");
     } catch (error) {
       // A mistake in a lesson file should not stop the server.
