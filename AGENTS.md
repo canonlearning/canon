@@ -51,7 +51,6 @@ the tests.
 | `docs/PLAN.md` | What is built, pilot scope, open questions, tech picks |
 | `docs/VISUALS.md` | How visuals look and behave, and the gtcloudrobotics.com figures they are styled after |
 | `docs/NEW-LESSON.md` | The order of work for a new lesson: research, reading, figures, problems, deck, review |
-| `docs/ROBOTICS-COURSE.md` | The plan for the second course, Robotics Software Engineering: the schedule, each session, grading, picks |
 
 Read `docs/PLAN.md` before writing code. Follow `docs/NEW-LESSON.md` when
 asked for a new lesson: it gives the passes, and the two points at which to
