@@ -260,6 +260,7 @@ new slide. What is on a slide decides how it is laid out:
 | An image (`![...](images/...)`) | A photograph that fills the slide, with its credit in small type under it |
 | A bulleted list | Points that appear one per key press |
 | A numbered list | The choices A, B, C, D of a question for a vote |
+| A code block | Commands to type or code to read, in large type on a pale panel |
 | A callout with a formula | A definition or rule, centered |
 | `\begin{aligned}` formula | A calculation shown one line per key press |
 | A sentence with no headline | A takeaway, set large |

@@ -96,6 +96,19 @@ body.deck main {
   background: #3a74b8;
 }
 
+/* A code block: commands to type, or code to read, in large type on the
+   pale panel of a lesson's code block. */
+.slide-body pre {
+  align-self: flex-start;
+  min-width: 60%;
+  max-width: 100%;
+  margin: 0 0 1.4rem;
+  padding: 1.1rem 1.6rem;
+  border-radius: 0.6rem;
+  font-size: 1.5rem;
+  line-height: 1.65;
+}
+
 /* A numbered list is a question's choices, lettered A, B, C, D, for the
    room to vote on. */
 .slide-body ol {
